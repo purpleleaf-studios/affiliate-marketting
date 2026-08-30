@@ -17,7 +17,20 @@ These need a human hand on the keyboard because they involve creating accounts o
       and no consent banner. If you do want an email list, decide between
       Substack (own privacy policy, no DSGVO work for you) and a form provider
       (needs adding to the Datenschutzerklaerung).
-- [ ] Get Substack Publisher API access for that publication, and generate the token Claude Code will use
+- [x] ~~Get Substack Publisher API access for that publication, and generate the token Claude Code will use~~
+      **CANNOT BE DONE - verified 2026-08-30. There is no Substack publishing API.**
+      Substack shipped an official Developer API in 2026, but its documented scope is
+      profile search (public creator info from a linked LinkedIn handle). There are no
+      documented endpoints for creating, scheduling or publishing posts or Notes.
+      Third-party services (apisubstack.com and similar) do offer programmatic posting,
+      but they work by holding your publication credentials or session - which is exactly
+      the "scraped or cookie based client" PROJECT_BRIEF.md rules out, and it would hand
+      a third party the keys to the publication. **Do not use one.**
+      Consequence: the brief's "automation happens through Substack's Publisher API where
+      available" resolves to *not available*. If an email list is wanted, either Nipoon
+      pastes approved posts into Substack by hand (the drafts are already written), or the
+      list moves to a provider with a real API - which means adding a processor to the
+      Datenschutzerklaerung. RSS at /rss.xml already covers follow-without-email.
 - [ ] Decide the working name for the site, a placeholder is used in this kit until you pick one
 
 Everything else in this kit, the docs, the folder structure, the first entry, the first newsletter draft, and the homepage design, is already done.
