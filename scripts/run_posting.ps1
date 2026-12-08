@@ -22,8 +22,13 @@ function Show-Note([string]$Text) {
     Start-Process notepad.exe $f
 }
 
-# Use the subscription login (~\.claude\.credentials.json), not the stale API key.
+# Use the subscription login, not the stale API key. The normal CLI login expires and can't be
+# refreshed headless (seen 2026-12-08), so prefer the long-lived token from `claude setup-token`,
+# stored by the user as the user-level variable CLAUDE_CODE_OAUTH_TOKEN. Read it from the
+# registry because Task Scheduler can hold an old copy of the environment until the next logon.
 Remove-Item Env:ANTHROPIC_API_KEY -ErrorAction SilentlyContinue
+$Tok = [Environment]::GetEnvironmentVariable('CLAUDE_CODE_OAUTH_TOKEN', 'User')
+if ($Tok) { $env:CLAUDE_CODE_OAUTH_TOKEN = $Tok }
 [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
 $OutputEncoding = [Text.UTF8Encoding]::new($false)
 
