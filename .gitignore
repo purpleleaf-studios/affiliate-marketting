@@ -6,3 +6,5 @@ state/
 .pytest_cache/
 __pycache__/
 build/
+logs/
+outbox/substack/LAST_RUN_NOTE.txt

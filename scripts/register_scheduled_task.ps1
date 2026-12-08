@@ -1,26 +1,29 @@
-# Registers "Bench Log - Activity Posting Automation".
-# Already registered live on 2026-07-27 by running this content directly via
-# PowerShell (see Projects/Local AI Bench Log/STATE.md for the handoff note).
-# This file exists so the live task definition is reproducible from source.
+# Registers "Bench Log - Activity Posting Automation": every 3 days at 10am, runs
+# scripts\run_posting.ps1, which writes one Substack post + a ChatGPT posting prompt to
+# outbox\substack\ and opens it in Notepad. It never publishes anything itself.
 #
-# Trigger time (10am, every 3 days) matches PC 2's YoutubeAudioWatch task,
-# which also fires at 10am and also uses pc2 -- both were aligned deliberately.
+# History:
+# - 2026-08-26: bare "claude.exe" was not found by Task Scheduler (0x80070002); absolute paths only.
+# - 2026-12-08: rewritten. The task called claude.exe directly with the whole prompt inline and
+#   --dangerously-skip-permissions; every run from 31 Oct failed on a stale user-level
+#   ANTHROPIC_API_KEY and on `git pull` of the vault from pc2 (usually off), with no visible sign.
+#   Now it calls the wrapper, which uses the subscription login, an explicit tool allowlist, a log
+#   in logs\ and a Notepad note on every outcome.
 #
-# To reproduce or re-register after a change:
-#   Unregister-ScheduledTask -TaskName "Bench Log - Activity Posting Automation" -Confirm:$false
-#   (then run the block below)
+# Re-register after a change (run in PowerShell):
+#   & 'E:\CLAUDE\Business\Affiliate Marketing\scripts\register_scheduled_task.ps1'
 
-# NOTE 2026-08-26: this was `-Execute "claude.exe"` (bare name). Task Scheduler
-# does not resolve PATH the way an interactive shell does, so every run since
-# registration failed with 0x80070002 ERROR_FILE_NOT_FOUND -- the task never
-# launched at all, and nothing surfaced that. Absolute path only.
-$Action = New-ScheduledTaskAction -Execute "C:\Users\Nipoon Kalam\.local\bin\claude.exe" `
-    -Argument "--print --dangerously-skip-permissions `"$(Get-Content 'E:\CLAUDE\AFFILATE MARKETTING\scripts\run_pipeline_prompt.md' -Raw)`"" `
-    -WorkingDirectory "E:\CLAUDE\AFFILATE MARKETTING"
+$Name = 'Bench Log - Activity Posting Automation'
+Unregister-ScheduledTask -TaskName $Name -Confirm:$false -ErrorAction SilentlyContinue
 
-$Trigger = New-ScheduledTaskTrigger -Daily -DaysInterval 3 -At 10am
+$Action = New-ScheduledTaskAction -Execute 'powershell.exe' `
+    -Argument '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "E:\CLAUDE\Business\Affiliate Marketing\scripts\run_posting.ps1"' `
+    -WorkingDirectory 'E:\CLAUDE\Business\Affiliate Marketing'
 
-Register-ScheduledTask -TaskName "Bench Log - Activity Posting Automation" `
-    -Action $Action -Trigger $Trigger `
-    -Description "Every 3 days at 10am (alongside YoutubeAudioWatch): scans Main Brain activity, drafts bench-log posts, generates pc2 hero images, feeds ADHD Data profiler. Never auto-publishes." `
+$Trigger  = New-ScheduledTaskTrigger -Daily -DaysInterval 3 -At 10am
+# Catch up after the PC was off or asleep at 10am; stop a stuck run after 1 hour.
+$Settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Hours 1)
+
+Register-ScheduledTask -TaskName $Name -Action $Action -Trigger $Trigger -Settings $Settings `
+    -Description 'Every 3 days at 10am: reads Main Brain activity, writes one Substack post plus a ChatGPT posting prompt to outbox\substack\ and opens it in Notepad. Never publishes.' `
     -RunLevel Limited
