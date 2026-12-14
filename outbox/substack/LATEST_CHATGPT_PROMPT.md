@@ -13,48 +13,48 @@ Do not change the About page, settings or any existing post.
 
 ===== POST =====
 
-# It Was the Light, Not the Model
+# Copy the method, not the movie
 
-*Nine rounds rebuilding one god, and most of the faults were never in the model*
+*Nine short films where the point is to steal how other people work*
 
-Ok, so I am making a fight scene. Apollo against Python, the big snake from the Greek myth. Two characters, one scene, and before anything moves I need both of them to exist as something I can film from any angle. So: 3D models, built here, on my own machines.
+Ok so I started nine new projects at once, which is exactly the thing I keep telling myself not to do. Hear me out though, because this one is different from my usual nine.
 
-I am on round nine of Apollo. Round ten is running while I write this.
+Here is the idea. There are productions out there that have published how they actually made the thing. Not a trailer, not a press release, the real pipeline. One AI short has about twenty eight minutes of making of footage. A well known open source animation studio runs its whole production system in public, the task tracker, the render farm, the version control, all of it. There are shorts built in Unreal, shorts built in Unity, a feature made entirely in open tools, a project using photographed environments instead of modelled ones.
 
-Let me spell out what nine rounds actually means, because "iteration" is one of those words that sounds much tidier than it is.
+So the plan is: make a short film copying one hundred percent of the system, and zero percent of the content. Their stages, their order, their tools or our closest equivalent, their way of checking the work. Our story, our characters, our look. Nine of them. Each one finishes with a film and a notes file about what that method actually cost us in hours and in GPU hours per finished minute.
 
-Round one: the colours came out wrong, fixed them, got the first proper render. Round two: skin and gold. Round three: I gave up on fixing the head in place, built the head separately and swapped it onto the body. Round four: colour again, holes in the mesh, a seam at the neck. Round five: the breastplate, rebuilt from nothing. Then a round I stopped halfway and parked. Round seven: a seam along the jaw, and the back of the cloak. Round eight: the crown and the hair fringe, rebuilt from the reference picture. Round nine: the back of the crown again, plus gold specks that had appeared all over, plus the figure was leaning and had to be stood upright.
+Then at the end we compare, and we pick the one we keep.
 
-What is still open after nine rounds: some cream coloured flaky edges on top of the hair, and a dark patch behind the ear that only shows up in close-ups.
+## Why I stopped reading about pipelines
 
-Here is the thing I actually want to write about, though.
+Because I have read a lot about pipelines and learned almost nothing from it.
 
-## Most of it was light
+Every write up tells you the shape of the thing. Previs, then layout, then animation, then lighting, then comp. Fine. What it does not tell you is where it hurts. Which step quietly eats a third of the schedule. Which handoff breaks every single time. Which review happens too late to be useful. You only find that out by standing inside the method for a few weeks with your own film in it.
 
-A good chunk of those rounds were me chasing a fault that was never in the model.
+I have been doing it the other way round for months. Making things, hitting a wall, inventing a fix, hitting the next wall. It works, it just works slowly, and every lesson costs me a full project. Copying a proven system is cheaper. Somebody already paid for those lessons.
 
-Best example comes from the snake. Its head rendered pale grey. Wrong, obviously, it is meant to be dark. So I started poking at the material, the textures, the picture the head was built from. It was none of that. It was specular sheen. The head *was* dark. The light was bouncing off it so hard that the camera only saw the bounce. I changed the lighting and the same model came out charcoal with gold along the edges, which is what I wanted in the first place.
+The other reason is less noble. Nine small films is nine films, and I have a bad habit of building for six months and releasing nothing. These runs are short on purpose. Two minutes, five minutes, one of them up to fifteen. Practice and output at the same time. If a method turns out to be miserable, I still have a film at the end of it.
 
-Then the snake's character sheet, the thing I finally locked a couple of days ago. The last fault on it was the front of the crown. Not fixed by rebuilding the crown. Fixed by lighting it differently.
+## The first one
 
-And there is one still open: the belly, on the arch of the body, is too bright. I know by now that is the light and not the material. I wrote that down and left it, because it is not hurting anything yet.
+Number one is the closest to how I already work, so it is the baseline. Story is called Night Shift. Someone's first night on the job, a baby dragon hatches, and the whole thing is getting it hidden before morning. Ninety nine shots, running about four minutes ten.
 
-Same category, different flavour: at one point I decided the snake's head sat too level and too blunt, with no neck visible behind it. So I turned the head down a bit. By eye. That made it worse, and when I went back and actually measured the pose, the pose had been right the whole time. The real problem was that nothing behind the head was catching any light, so there was no neck to see. I eyeballed a fix for a problem I had misread.
+First thing that moved was the setting. I had it in a museum. Then I looked at it for a minute and realised I had written Night at the Museum, so it moved to a parcel depot. Conveyor belts, cages, bad lighting, people who are not supposed to be in that aisle. Better anyway.
 
-## When it really is the model
+Second thing is a deliberate break from the reference. Their storyboards were drawn by hand, and we are generating ours on one of the smaller cards in my AI server. That is a real deviation from copying one hundred percent of the system, so it goes in the notes as a deviation, with what it cost us and what we lost. The point of these runs is not to pretend. If I quietly swap out the hard parts the comparison at the end is worthless.
 
-It is not always the light, and that is worth being honest about too.
+Running alongside it is the open studio pipeline setup, which is mostly installing and configuring things on my own machines rather than rendering, so the two do not fight over the same card. That is the limit I set for myself: two projects in a heavy phase, never more. The other seven wait.
 
-Early on the snake was, in my own words at the time, thick and brute, and the colour nowhere near the picture I had in my head. I went round and round on it. The actual cause sat upstream of everything I was adjusting: the picture I had used as the source for building the head was heavy. Heavy source, heavy head, and no amount of work downstream was going to make it delicate. So I made a new, finer source picture and rebuilt from that. That version is the one I kept.
+## Two rules that came out of the same week
 
-There was also a round where I softened the gold netting to make it more refined, looked at the result, and thought no, the previous gold was better. Threw the new one out and went back a step. That happens more often than I would like.
+While setting all this up I wrote down two rules that now apply to everything we make.
 
-## What I am taking from this
+One. Every 3D thing we build, a character, a creature, a prop, a set, gets built once as a library asset and then linked into shots. Not rebuilt. Not baked into one shot's script. Next production links it and tweaks it. I lost a lot of time this year rebuilding things I already owned, because they were welded into the shot they were born in.
 
-Two things.
+Two. The quality bar is 3D led now. Geometry, camera, lighting and effects get built properly, and the generation happens on top of that with real control passes. Prompt only generation is for exploration and look tests, not for finished shots. And we judge everything at full speed and full resolution, with no hiding faults behind darkness, blur, fast cuts or shallow focus. Which, yes, is how I hid faults before.
 
-When something looks wrong in a render, my first instinct is that the thing is built wrong. It usually is not. It is usually lit wrong, or framed wrong, or I am looking at a sheen. Checking the light costs minutes. Rebuilding a crown costs an evening, and I have now rebuilt that crown twice.
+That bar has a price. The Christmas film I wanted out this week is now in doubt, because its direction changed to match the new standard and the date no longer looks real. I would rather say that out loud here than ship something I would be embarrassed by in a month.
 
-Second: measure before you adjust. Every time I corrected something by eye in this project I made it worse. Every time I measured first, the number told me the thing I was about to fix was not broken.
+So: nine methods, one film each, notes on all of them, and at the end an actual answer to the question I have been guessing at all year. Which way of making these things is the one worth keeping.
 
-Both characters are nearly there. Four shots of the fight started today, one session each, and every graphics card I own is on this until the round ends. The Christmas work is waiting its turn.
+First one starts now.
