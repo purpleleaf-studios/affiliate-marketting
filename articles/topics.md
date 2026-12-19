@@ -4,7 +4,8 @@ Each topic names the files that hold its measured numbers. The weekly run reads 
 use no number that is not in them. The monthly research run adds topics here, always with sources on disk.
 Mark a topic `[x]` when its article is published, `[skip: reason]` when it cannot be written honestly.
 
-- [ ] **Which local LLM can actually write code? Five models, hidden tests, one clear winner.**
+- [x] https://hoppingproject.netlify.app/log/which-local-llm-can-actually-write-code (published 2026-12-19 by Claude, reviewed)
+  **Which local LLM can actually write code? Five models, hidden tests, one clear winner.**
   Search intent: "best local llm for coding", "qwen 4 coding test", "local llm claude code".
   Sources: E:\CLAUDE\Infra\Local Models\coding-acceptance-test\README.md | E:\CLAUDE\Infra\Local Models\coding-acceptance-test\results.json | E:\CLAUDE\Infra\Local Models\coding-acceptance-test-2\README.md | E:\CLAUDE\Infra\Local Models\coding-acceptance-test-2\results.json
   Link: https://github.com/bikkuk/local-llm-coding-gate . Products: rtx-3060-12gb (Qwen 4 ran on two of them).
