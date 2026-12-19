@@ -1,0 +1,18 @@
+{
+ "_note": "Programme tags are filled in by Claude in a session once the user has joined (accounts are the user's). A link only goes live when its tag is set AND the Datenschutz contains datenschutz_keyword. Unattended runs never edit this file's programmes.",
+ "programmes": {
+  "amazon_de": {
+   "name": "Amazon.de PartnerNet",
+   "tag": "",
+   "datenschutz_keyword": "Amazon PartnerNet",
+   "link": "https://www.amazon.de/s?k={query}&tag={tag}"
+  }
+ },
+ "products": {
+  "rtx-3090": {"programme": "amazon_de", "query": "RTX 3090 24GB"},
+  "rtx-5070-ti": {"programme": "amazon_de", "query": "RTX 5070 Ti 16GB"},
+  "rtx-3060-12gb": {"programme": "amazon_de", "query": "RTX 3060 12GB"},
+  "ddr4-ecc-rdimm-16gb": {"programme": "amazon_de", "query": "DDR4 ECC RDIMM 16GB"},
+  "nvme-ssd-2tb": {"programme": "amazon_de", "query": "NVMe SSD 2TB"}
+ }
+}

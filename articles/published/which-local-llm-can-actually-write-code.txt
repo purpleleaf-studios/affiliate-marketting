@@ -1,0 +1,69 @@
+slug: which-local-llm-can-actually-write-code
+title: Which local LLM can actually write code? I hid the tests from five of them
+description: Five local LLMs, one coding job, hidden tests they never saw. Qwen 4 35B-A3B passed in 64 seconds; one wrote fully correct code and still failed.
+summary: I gave five local models the same small coding job inside a real agent harness and graded them with tests they never saw. One passed cleanly in 64 seconds. Another wrote fully correct code and still failed, and why it failed is the useful part.
+stamp: tested · local llms · 5 models
+meta: 19 Dec 2026 · Qwen 4 35B-A3B · Nemotron 3.5 Lightning · Qwen 3.8 27B · RTX 3060 12 GB
+sources: E:\CLAUDE\Infra\Local Models\coding-acceptance-test\README.md | E:\CLAUDE\Infra\Local Models\coding-acceptance-test\results.json | E:\CLAUDE\Infra\Local Models\coding-acceptance-test-2\README.md | E:\CLAUDE\Infra\Local Models\coding-acceptance-test-2\results.json | E:\CLAUDE\Infra\AI Server\docs\GPU-FLEET-PLAYBOOK_2026-11-18.md
+---
+<p>Short answer: <strong>Qwen 4 35B-A3B</strong>. On two cheap {{aff:rtx-3060-12gb|RTX 3060 12 GB}} cards it passed all 33 hidden tests of my first coding test in 64 seconds, then passed a harder multi-file test in Godot's GDScript, 32 of 32, in about 6 minutes. Nemotron 3.5 Lightning also passed the first test. The other three did not, and one of them failed with code that was completely right.</p>
+
+<p>I wanted to know one thing: can I hand a local model a small, well-specified coding job and walk away? Not chat with it. Not paste its answer into my editor and fix it. Walk away, and trust the result.</p>
+
+<h2>How the test works</h2>
+
+<p>Most claims about local models and code come from the model's own report. "All tests pass." I have watched a local model say that when it was not true, so I built the test the other way round.</p>
+
+<p>The model works inside a real agent harness, Claude Code, pointed at the local model instead of Anthropic's servers, with no plugins or personal settings loaded. It gets a small Python file with three functions: two to write and one with a bug to fix. The rules are in the docstrings. It can see 3 tests. It cannot see the 33 that grade it. Those are copied in only after it has finished, and I also check that it did not edit the visible tests to make them pass.</p>
+
+<p>Before any model ran, my own reference solution passed all 33 hidden tests. That is the proof the tests are fair. The time limit was 50 minutes.</p>
+
+<h2>Results: five local models, one coding job</h2>
+
+<table>
+<thead><tr><th>Model</th><th>Hidden tests</th><th>Time</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Qwen 4 35B-A3B, IQ4_XS</td><td>33/33</td><td>64 s</td><td>Pass, stopped on its own</td></tr>
+<tr><td>Nemotron 3.5 Lightning 30B-A3B, Q4_K_M</td><td>33/33</td><td>9 min</td><td>Pass, but never said it was done</td></tr>
+<tr><td>Qwen 3.8 27B, Q4_K_M</td><td>33/33</td><td>50 min limit</td><td>Fail: right code, about 45 min to get there</td></tr>
+<tr><td>Qwen 3.8 27B, Q8</td><td>32/33</td><td>31 min</td><td>Fail: one trailing hyphen</td></tr>
+<tr><td>Agents-A1 35B, Q4_K_M</td><td>0/33</td><td>50 min limit</td><td>Fail: 5 tool calls in 50 min</td></tr>
+</tbody>
+</table>
+
+<p>The Qwen 4 run used both RTX 3060s in my AI server with llama.cpp. The Qwen 3.8 Q4, Nemotron and Agents-A1 runs were on my main PC with Ollama, where part of the model did not fit on the card and ran on the CPU: 43% for Qwen 3.8 and 49% for Nemotron. The Q8 run used an RTX 3090 plus an RTX 3060. So the times are not a fair race between models. They are what you get on the hardware I actually have.</p>
+
+<h2>Correct is not the same as usable</h2>
+
+<p>The most interesting failure is Qwen 3.8 27B at Q4. Its final code passed every hidden test. But it got there at about 45 minutes, kept going, and hit the 50 minute limit. For a job Qwen 4 finished in 64 seconds, that is not a coding assistant. That is a model you wait for.</p>
+
+<p>The slowness is mostly the hardware fit, not the model. Almost half of it ran on the CPU. But that is the point of testing on your own machine: a model that is smart enough and too big for your card is, for daily work, simply too slow.</p>
+
+<p>The Q8 version of the same model ran on more VRAM and finished in 31 minutes, with one test failing. The rule said a URL slug may be at most 60 characters and must not end in a hyphen. It cut the slug at 60 and left the hyphen. One character. In real code, that is exactly the kind of bug that ships.</p>
+
+<h2>Passing tests is not the whole story</h2>
+
+<p>Nemotron passed all 33 hidden tests. When I read its code, I found it removed every space before parsing a duration, so it accepted inputs like "1 h" and "1 0h" that the rules forbid. My hidden tests had a gap and Nemotron walked through it. It also never reported that it was finished: it hit the 40-turn cap instead of stopping.</p>
+
+<p>Qwen 4 rejected both of those bad inputs and stopped on its own after 11 turns. Its code was clean and readable. Stopping when the job is done, and saying so, counts as part of the result for me. A model that claims success it has not earned costs you more to check than it saves.</p>
+
+<h2>The harder test: three files of GDScript</h2>
+
+<p>One small Python file proves little, so I wrote a second test shaped like a real game codebase: a small Godot 4.6 project with integer money in cents, rounding in basis points, a ledger that must stay consistent, and three files to change. There are 5 visible tests and 32 hidden ones. To check that the hidden tests catch real mistakes, I wrote 9 plausible wrong solutions, things like rounding with floats or sorting ties the wrong way. Every one of them fails at least one hidden test.</p>
+
+<p>Qwen 4 passed: 32 of 32 hidden, 5 of 5 visible, no script errors, no protected file touched, 367 seconds, 29 turns, and again it stopped on its own. Its completion report matched the facts. Its code was almost line for line my reference solution.</p>
+
+<h2>Two settings that decided runs</h2>
+
+<ul>
+<li>Qwen 4's chat template rejects the agent's default effort level with an HTTP 400 error. Its first run failed in one second for that reason alone. Setting effort to high fixed it.</li>
+<li>One model stalled because it wanted to run its own quick test script and the tool allow-list only permitted pytest. The first test now allows Python for that reason.</li>
+</ul>
+
+<h2>What I did not test</h2>
+
+<p>This is one run per model on two small, fully specified jobs. It says nothing about design work, large codebases, or vague tasks, and I would not hand any of these models those. A future model may also have seen my tests in training now that they are public, so if you use this as a gate, write your own hidden tests.</p>
+
+<p>For me the outcome is practical: Qwen 4 now gets small, exactly specified coding jobs, with my own hidden tests deciding whether the work counts. Everything else stays with a human review.</p>
+
+<p>The tests, the code every model wrote, and the scripts to run it on your own models are on GitHub: <a href="https://github.com/bikkuk/local-llm-coding-gate">local-llm-coding-gate</a>.</p>
