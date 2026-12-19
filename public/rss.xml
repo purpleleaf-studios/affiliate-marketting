@@ -9,7 +9,7 @@
   <link>https://hoppingproject.netlify.app/</link>
   <description>A running log of local AI work on ordinary hardware: RTX 5070 Ti benchmarks, ComfyUI and Flux LoRA workflows, on-prem RAG deployments. Real configs and measured numbers, written as the work happens.</description>
   <language>en</language>
-  <lastBuildDate>Sat, 19 Dec 2026 04:04:45 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 05:33:53 +0000</lastBuildDate>
   <atom:link href="https://hoppingproject.netlify.app/rss.xml" rel="self" type="application/rss+xml"/>
   <item>
     <title>Which local LLM can actually write code? I hid the tests from five of them</title>

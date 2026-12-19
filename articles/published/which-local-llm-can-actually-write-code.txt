@@ -66,4 +66,4 @@ sources: E:\CLAUDE\Infra\Local Models\coding-acceptance-test\README.md | E:\CLAU
 
 <p>For me the outcome is practical: Qwen 4 now gets small, exactly specified coding jobs, with my own hidden tests deciding whether the work counts. Everything else stays with a human review.</p>
 
-<p>The tests, the code every model wrote, and the scripts to run it on your own models are on GitHub: <a href="https://github.com/bikkuk/local-llm-coding-gate">local-llm-coding-gate</a>.</p>
+<p>The tests, the code every model wrote, and the scripts to run it on your own models are on GitHub: <a href="https://github.com/purpleleaf-studios/local-llm-coding-gate">local-llm-coding-gate</a>.</p>

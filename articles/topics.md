@@ -8,7 +8,7 @@ Mark a topic `[x]` when its article is published, `[skip: reason]` when it canno
   **Which local LLM can actually write code? Five models, hidden tests, one clear winner.**
   Search intent: "best local llm for coding", "qwen 4 coding test", "local llm claude code".
   Sources: E:\CLAUDE\Infra\Local Models\coding-acceptance-test\README.md | E:\CLAUDE\Infra\Local Models\coding-acceptance-test\results.json | E:\CLAUDE\Infra\Local Models\coding-acceptance-test-2\README.md | E:\CLAUDE\Infra\Local Models\coding-acceptance-test-2\results.json
-  Link: https://github.com/bikkuk/local-llm-coding-gate . Products: rtx-3060-12gb (Qwen 4 ran on two of them).
+  Link: https://github.com/purpleleaf-studios/local-llm-coding-gate . Products: rtx-3060-12gb (Qwen 4 ran on two of them).
 
 - [ ] **RTX 3090 vs RTX 5070 Ti vs RTX 3060 for ComfyUI video: measured times from a real production.**
   Search intent: "3090 vs 5070 ti comfyui", "rtx 3060 wan 2.2", "best gpu for ai video 2026".
