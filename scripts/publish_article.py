@@ -28,7 +28,7 @@ import html, io, json, os, re, shutil, subprocess, sys
 from datetime import datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = 'https://hoppingproject.netlify.app'
+SITE = 'https://benchlog.eu'
 LOG_DIR = os.path.join(ROOT, 'src', 'pages', 'log')
 PUBLISHED = os.path.join(ROOT, 'articles', 'published')
 TEMPLATE_PAGE = os.path.join(LOG_DIR, 'nod-right-numbers-backwards-conclusion.astro')

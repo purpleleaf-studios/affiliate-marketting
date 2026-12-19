@@ -6,74 +6,74 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <title>bench.log</title>
-  <link>https://hoppingproject.netlify.app/</link>
+  <link>https://benchlog.eu/</link>
   <description>A running log of local AI work on ordinary hardware: RTX 5070 Ti benchmarks, ComfyUI and Flux LoRA workflows, on-prem RAG deployments. Real configs and measured numbers, written as the work happens.</description>
   <language>en</language>
   <lastBuildDate>Sat, 19 Dec 2026 05:33:53 +0000</lastBuildDate>
-  <atom:link href="https://hoppingproject.netlify.app/rss.xml" rel="self" type="application/rss+xml"/>
+  <atom:link href="https://benchlog.eu/rss.xml" rel="self" type="application/rss+xml"/>
   <item>
     <title>Which local LLM can actually write code? I hid the tests from five of them</title>
-    <link>https://hoppingproject.netlify.app/log/which-local-llm-can-actually-write-code</link>
-    <guid isPermaLink="true">https://hoppingproject.netlify.app/log/which-local-llm-can-actually-write-code</guid>
+    <link>https://benchlog.eu/log/which-local-llm-can-actually-write-code</link>
+    <guid isPermaLink="true">https://benchlog.eu/log/which-local-llm-can-actually-write-code</guid>
     <description>Five local LLMs, one coding job, hidden tests they never saw. Qwen 4 35B-A3B passed in 64 seconds; one wrote fully correct code and still failed.</description>
     <pubDate>Sat, 19 Dec 2026 10:00:00 +0100</pubDate>
-    <enclosure url="https://hoppingproject.netlify.app/og/which-local-llm-can-actually-write-code.png" type="image/png" length="0"/>
+    <enclosure url="https://benchlog.eu/og/which-local-llm-can-actually-write-code.png" type="image/png" length="0"/>
   </item>
   <item>
     <title>The numbers were right. The sentence under them was backwards.</title>
-    <link>https://hoppingproject.netlify.app/log/nod-right-numbers-backwards-conclusion</link>
-    <guid isPermaLink="true">https://hoppingproject.netlify.app/log/nod-right-numbers-backwards-conclusion</guid>
+    <link>https://benchlog.eu/log/nod-right-numbers-backwards-conclusion</link>
+    <guid isPermaLink="true">https://benchlog.eu/log/nod-right-numbers-backwards-conclusion</guid>
     <description>n8n's agent Nod on my own server got every final figure right, then wrote the conclusion backwards. Five runs, with the failures.</description>
     <pubDate>Sun, 29 Nov 2026 10:00:00 +0100</pubDate>
-    <enclosure url="https://hoppingproject.netlify.app/og/nod-right-numbers-backwards-conclusion.png" type="image/png" length="0"/>
+    <enclosure url="https://benchlog.eu/og/nod-right-numbers-backwards-conclusion.png" type="image/png" length="0"/>
   </item>
   <item>
     <title>I bought the whole server, and now I get to do nothing about it for a week</title>
-    <link>https://hoppingproject.netlify.app/log/bought-the-server-filming-the-build</link>
-    <guid isPermaLink="true">https://hoppingproject.netlify.app/log/bought-the-server-filming-the-build</guid>
+    <link>https://benchlog.eu/log/bought-the-server-filming-the-build</link>
+    <guid isPermaLink="true">https://benchlog.eu/log/bought-the-server-filming-the-build</guid>
     <description>Every part for the third local AI node is bought and none of it has arrived. Why the RTX 3090 leaving my desktop is the real cost, and the rules I'm setting before I film the assembly.</description>
     <pubDate>Wed, 26 Aug 2026 10:00:00 +0200</pubDate>
-    <enclosure url="https://hoppingproject.netlify.app/og/bought-the-server-filming-the-build.png" type="image/png" length="0"/>
+    <enclosure url="https://benchlog.eu/og/bought-the-server-filming-the-build.png" type="image/png" length="0"/>
   </item>
   <item>
     <title>I'm building a 40 GB AI server out of 2014 server parts, and the GPUs are the boring half</title>
-    <link>https://hoppingproject.netlify.app/log/40gb-ai-server-from-2014-parts</link>
-    <guid isPermaLink="true">https://hoppingproject.netlify.app/log/40gb-ai-server-from-2014-parts</guid>
+    <link>https://benchlog.eu/log/40gb-ai-server-from-2014-parts</link>
+    <guid isPermaLink="true">https://benchlog.eu/log/40gb-ai-server-from-2014-parts</guid>
     <description>Dual Xeon E5-2620 v3, Supermicro X10DRi-T4+, 112 GB DDR4, 40 GB pooled VRAM. Why the GPUs are the least interesting decision in the build.</description>
     <pubDate>Tue, 25 Aug 2026 10:00:00 +0200</pubDate>
-    <enclosure url="https://hoppingproject.netlify.app/og/40gb-ai-server-from-2014-parts.png" type="image/png" length="0"/>
+    <enclosure url="https://benchlog.eu/og/40gb-ai-server-from-2014-parts.png" type="image/png" length="0"/>
   </item>
   <item>
     <title>My illustration model rendered photographs, and turning the dial did nothing</title>
-    <link>https://hoppingproject.netlify.app/log/style-lora-rendered-photographs</link>
-    <guid isPermaLink="true">https://hoppingproject.netlify.app/log/style-lora-rendered-photographs</guid>
+    <link>https://benchlog.eu/log/style-lora-rendered-photographs</link>
+    <guid isPermaLink="true">https://benchlog.eu/log/style-lora-rendered-photographs</guid>
     <description>A trained Flux style LoRA returned photoreal images on scene pages at every strength setting. The fix was a prompt clause, not a weight.</description>
     <pubDate>Wed, 05 Aug 2026 10:00:00 +0200</pubDate>
-    <enclosure url="https://hoppingproject.netlify.app/og/style-lora-rendered-photographs.png" type="image/png" length="0"/>
+    <enclosure url="https://benchlog.eu/og/style-lora-rendered-photographs.png" type="image/png" length="0"/>
   </item>
   <item>
     <title>Why a tax advisor's Excel habit broke my RAG pipeline</title>
-    <link>https://hoppingproject.netlify.app/log/localki-excel-chunking-bug</link>
-    <guid isPermaLink="true">https://hoppingproject.netlify.app/log/localki-excel-chunking-bug</guid>
+    <link>https://benchlog.eu/log/localki-excel-chunking-bug</link>
+    <guid isPermaLink="true">https://benchlog.eu/log/localki-excel-chunking-bug</guid>
     <description>Six bugs from an on-prem RAG pilot (FastAPI, ChromaDB, Ollama Qwen 2.5 14B).</description>
     <pubDate>Fri, 24 Jul 2026 10:00:00 +0200</pubDate>
-    <enclosure url="https://hoppingproject.netlify.app/og/localki-excel-chunking-bug.png" type="image/png" length="0"/>
+    <enclosure url="https://benchlog.eu/og/localki-excel-chunking-bug.png" type="image/png" length="0"/>
   </item>
   <item>
     <title>Cleaning up 30 dead HTML files taught me more about deploys than the deploy did</title>
-    <link>https://hoppingproject.netlify.app/log/cleaning-up-30-dead-html-files</link>
-    <guid isPermaLink="true">https://hoppingproject.netlify.app/log/cleaning-up-30-dead-html-files</guid>
+    <link>https://benchlog.eu/log/cleaning-up-30-dead-html-files</link>
+    <guid isPermaLink="true">https://benchlog.eu/log/cleaning-up-30-dead-html-files</guid>
     <description>Replacing manual drag-and-drop Netlify deploys with GitHub continuous deployment — and what consolidating the source of truth turned up: 30 dead HTML files and a Fraktur font with unintended associations in Germany.</description>
     <pubDate>Thu, 23 Jul 2026 10:00:00 +0200</pubDate>
-    <enclosure url="https://hoppingproject.netlify.app/og/cleaning-up-30-dead-html-files.png" type="image/png" length="0"/>
+    <enclosure url="https://benchlog.eu/og/cleaning-up-30-dead-html-files.png" type="image/png" length="0"/>
   </item>
   <item>
     <title>A client asked if I could train a custom model on their images. I didn't know yet.</title>
-    <link>https://hoppingproject.netlify.app/log/should-i-even-offer-lora-training</link>
-    <guid isPermaLink="true">https://hoppingproject.netlify.app/log/should-i-even-offer-lora-training</guid>
+    <link>https://benchlog.eu/log/should-i-even-offer-lora-training</link>
+    <guid isPermaLink="true">https://benchlog.eu/log/should-i-even-offer-lora-training</guid>
     <description>Scoping on-prem LoRA fine-tuning as a real client offering: why it isn't a bolt-on feature, and why per-image pricing is the wrong model for something that doesn't scale like inference.</description>
     <pubDate>Tue, 21 Jul 2026 10:00:00 +0200</pubDate>
-    <enclosure url="https://hoppingproject.netlify.app/og/should-i-even-offer-lora-training.png" type="image/png" length="0"/>
+    <enclosure url="https://benchlog.eu/og/should-i-even-offer-lora-training.png" type="image/png" length="0"/>
   </item>
 </channel>
 </rss>

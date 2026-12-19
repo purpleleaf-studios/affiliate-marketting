@@ -6,49 +6,49 @@
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://hoppingproject.netlify.app/</loc>
+    <loc>https://benchlog.eu/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <!-- SITEMAP:TOP -->
   <url>
-    <loc>https://hoppingproject.netlify.app/log/which-local-llm-can-actually-write-code</loc>
+    <loc>https://benchlog.eu/log/which-local-llm-can-actually-write-code</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hoppingproject.netlify.app/log/nod-right-numbers-backwards-conclusion</loc>
+    <loc>https://benchlog.eu/log/nod-right-numbers-backwards-conclusion</loc>
     <lastmod>2026-11-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hoppingproject.netlify.app/log/bought-the-server-filming-the-build</loc>
+    <loc>https://benchlog.eu/log/bought-the-server-filming-the-build</loc>
     <lastmod>2026-08-26</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hoppingproject.netlify.app/log/40gb-ai-server-from-2014-parts</loc>
+    <loc>https://benchlog.eu/log/40gb-ai-server-from-2014-parts</loc>
     <lastmod>2026-08-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hoppingproject.netlify.app/log/style-lora-rendered-photographs</loc>
+    <loc>https://benchlog.eu/log/style-lora-rendered-photographs</loc>
     <lastmod>2026-08-05</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hoppingproject.netlify.app/log/localki-excel-chunking-bug</loc>
+    <loc>https://benchlog.eu/log/localki-excel-chunking-bug</loc>
     <lastmod>2026-07-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hoppingproject.netlify.app/log/cleaning-up-30-dead-html-files</loc>
+    <loc>https://benchlog.eu/log/cleaning-up-30-dead-html-files</loc>
     <lastmod>2026-07-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hoppingproject.netlify.app/log/should-i-even-offer-lora-training</loc>
+    <loc>https://benchlog.eu/log/should-i-even-offer-lora-training</loc>
     <lastmod>2026-07-21</lastmod>
     <priority>0.8</priority>
   </url>

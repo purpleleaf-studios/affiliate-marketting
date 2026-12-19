@@ -1,3 +1,10 @@
 [build]
   command = "npm run build"
   publish = "dist"
+
+# Old address -> own domain (benchlog.eu bought 2026-12-19). Keeps old links and search results working.
+[[redirects]]
+  from = "https://hoppingproject.netlify.app/*"
+  to = "https://benchlog.eu/:splat"
+  status = 301
+  force = true

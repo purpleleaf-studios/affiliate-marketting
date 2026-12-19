@@ -35,7 +35,7 @@ INDEX_ENTRY = '''
 
 SITEMAP_MARKER = '  <!-- SITEMAP:TOP -->\n'
 SITEMAP_ENTRY = '''  <url>
-    <loc>https://hoppingproject.netlify.app/log/%s</loc>
+    <loc>https://benchlog.eu/log/%s</loc>
     <lastmod>2026-08-26</lastmod>
     <priority>0.8</priority>
   </url>

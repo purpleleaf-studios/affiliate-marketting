@@ -19,7 +19,7 @@ import sys
 from datetime import datetime, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = 'https://hoppingproject.netlify.app'
+BASE = 'https://benchlog.eu'
 OUT = os.path.join(ROOT, 'public', 'rss.xml')
 
 TITLE = 'bench.log'

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hoppingproject.netlify.app/sitemap.xml
+Sitemap: https://benchlog.eu/sitemap.xml
