@@ -10,7 +10,8 @@ Mark a topic `[x]` when its article is published, `[skip: reason]` when it canno
   Sources: E:\CLAUDE\Infra\Local Models\coding-acceptance-test\README.md | E:\CLAUDE\Infra\Local Models\coding-acceptance-test\results.json | E:\CLAUDE\Infra\Local Models\coding-acceptance-test-2\README.md | E:\CLAUDE\Infra\Local Models\coding-acceptance-test-2\results.json
   Link: https://github.com/purpleleaf-studios/local-llm-coding-gate . Products: rtx-3060-12gb (Qwen 4 ran on two of them).
 
-- [ ] **RTX 3090 vs RTX 5070 Ti vs RTX 3060 for ComfyUI video: measured times from a real production.**
+- [x] https://benchlog.eu/log/rtx-3090-vs-5070-ti-vs-3060-comfyui-video (published 2026-12-22, unattended run)
+  **RTX 3090 vs RTX 5070 Ti vs RTX 3060 for ComfyUI video: measured times from a real production.**
   Search intent: "3090 vs 5070 ti comfyui", "rtx 3060 wan 2.2", "best gpu for ai video 2026".
   Sources: E:\CLAUDE\Infra\AI Server\docs\GPU-FLEET-PLAYBOOK_2026-11-18.md
   Only numbers marked [measured] in the source count as measured; say "community reports" for the 3060 video figure.
