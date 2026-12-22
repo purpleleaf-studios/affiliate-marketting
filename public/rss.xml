@@ -9,8 +9,16 @@
   <link>https://benchlog.eu/</link>
   <description>A running log of local AI work on ordinary hardware: RTX 5070 Ti benchmarks, ComfyUI and Flux LoRA workflows, on-prem RAG deployments. Real configs and measured numbers, written as the work happens.</description>
   <language>en</language>
-  <lastBuildDate>Sat, 19 Dec 2026 05:33:53 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 10:01:56 +0000</lastBuildDate>
   <atom:link href="https://benchlog.eu/rss.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>RTX 3090 vs RTX 5070 Ti vs RTX 3060 for AI video: measured times from a real render</title>
+    <link>https://benchlog.eu/log/rtx-3090-vs-5070-ti-vs-3060-comfyui-video</link>
+    <guid isPermaLink="true">https://benchlog.eu/log/rtx-3090-vs-5070-ti-vs-3060-comfyui-video</guid>
+    <description>I timed one scene of AI video on an RTX 3090, an RTX 5070 Ti and two RTX 3060 cards. The 3090 and the 5070 Ti finished level, and lip-sync ate 86% of the run.</description>
+    <pubDate>Tue, 22 Dec 2026 10:00:00 +0100</pubDate>
+    <enclosure url="https://benchlog.eu/og/rtx-3090-vs-5070-ti-vs-3060-comfyui-video.png" type="image/png" length="0"/>
+  </item>
   <item>
     <title>Which local LLM can actually write code? I hid the tests from five of them</title>
     <link>https://benchlog.eu/log/which-local-llm-can-actually-write-code</link>

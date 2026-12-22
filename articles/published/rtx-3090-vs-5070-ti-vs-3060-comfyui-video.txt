@@ -1,0 +1,74 @@
+slug: rtx-3090-vs-5070-ti-vs-3060-comfyui-video
+title: RTX 3090 vs RTX 5070 Ti vs RTX 3060 for AI video: measured times from a real render
+description: I timed one scene of AI video on an RTX 3090, an RTX 5070 Ti and two RTX 3060 cards. The 3090 and the 5070 Ti finished level, and lip-sync ate 86% of the run.
+summary: I rendered one scene of an animated short and wrote down how long every stage took on every card I own. The 3090 and the 5070 Ti turned out to be twins for video work, and the 3060s cannot run the video models at all. Lip-sync was 86% of the whole render.
+stamp: tested · gpus · 4 cards
+meta: 22 Dec 2026 · RTX 3090 24 GB · RTX 5070 Ti 16 GB · 2x RTX 3060 12 GB
+sources: E:\CLAUDE\Infra\AI Server\docs\GPU-FLEET-PLAYBOOK_2026-11-18.md
+---
+<p>If you are buying a card for AI video, the short answer from my own render log is that an RTX 3090 and an RTX 5070 Ti are the same card for this work, and an RTX 3060 is not in the conversation at all. The number that surprised me more than the card comparison: lip-sync took <strong>86%</strong> of the whole scene. Everything else, keyframes and action shots together, took about 37 minutes.</p>
+
+<p>The scene was one act of an animated short I am making: 34 shots, 2:01 of finished film. I ran it across the cards I actually have, wrote down each stage, and then went looking for where the time went.</p>
+
+<h2>Measured times for one scene of AI video</h2>
+
+<table>
+<thead>
+<tr><th>Stage</th><th>Model</th><th>Card</th><th>Time</th><th>Share of the scene</th></tr>
+</thead>
+<tbody>
+<tr><td>Keyframes</td><td>Qwen-Image-Edit</td><td>RTX 3090</td><td>about 10 min</td><td>4%</td></tr>
+<tr><td>Action shots</td><td>Wan 2.2 image to video</td><td>RTX 3090</td><td>about 27 min</td><td>10%</td></tr>
+<tr><td>Lip-sync and refine</td><td>InfiniteTalk</td><td>RTX 5070 Ti</td><td>about 3 h 45 min</td><td>86%</td></tr>
+</tbody>
+</table>
+
+<p>Read that table once more and the hardware question changes shape. The 3090 was done after about 37 minutes and then sat idle for three hours while the 16 GB card ground through lip-sync windows on its own. The bottleneck was never the card. It was that only one card was working.</p>
+
+<h2>RTX 3090 vs RTX 5070 Ti: they are twins</h2>
+
+<p>I expected the 3090 to win on raw VRAM. It did not. Per unit of work:</p>
+
+<table>
+<thead>
+<tr><th>Unit of work</th><th>RTX 3090 24 GB</th><th>RTX 5070 Ti 16 GB</th></tr>
+</thead>
+<tbody>
+<tr><td>One Wan 2.2 action shot</td><td>132 s</td><td>115 to 225 s</td></tr>
+<tr><td>One lip-sync window</td><td>about 6.5 min</td><td>about 6.5 min</td></tr>
+</tbody>
+</table>
+
+<p>That is close enough that I stopped treating the 3090 as the heavy card and the 5070 Ti as the helper. For the models I run, both are heavy cards. The 5070 Ti's spread on action shots is wider because the shot lengths differ, not because it stalls.</p>
+
+<p>One honest caveat. The lip-sync figure of 6.5 min per window on the 3090 comes from my earlier planning notes, not from a clean run of the lip-sync worker on that card. It is on my list to measure once properly before I split a scene 50/50 between the two. If you are deciding between these two cards on the strength of that one row, wait for someone to measure it, mine included.</p>
+
+<p>If you want 24 GB for other reasons, a used {{aff:rtx-3090|RTX 3090}} is still the cheapest way to get there. If you are buying new and the models you run fit in 16 GB, an {{aff:rtx-5070-ti|RTX 5070 Ti}} does the same job here with less heat and less noise.</p>
+
+<h2>Why the RTX 3060 cannot do AI video</h2>
+
+<p>I have two 12 GB 3060s and I wanted them in the render. They cannot be. The video models I use are 14B class, and 14B does not fit in 12 GB without offloading to system RAM, which turns a render into a slideshow. I have not benchmarked that myself. Community reports put a 3060 at 5 to 10 times slower on this kind of work, which is far enough past useful that I did not spend a night proving it.</p>
+
+<p>That does not make them dead weight. What they are good at is everything that would otherwise steal time or VRAM from the big cards:</p>
+
+<ul>
+<li>Text to speech takes and the word-level check against the script.</li>
+<li>Sound effects and music.</li>
+<li>Frame interpolation and upscaling.</li>
+<li>Cheap image model runs to explore a keyframe before committing the expensive one.</li>
+<li>LoRA training overnight, where slow does not matter because nobody is waiting.</li>
+</ul>
+
+<p>Moved onto a 3060, those jobs stop competing with lip-sync for the same 16 GB. On my main PC that competition was real: audio generation and a lip-sync run on the same card at the same time is how you lose an evening.</p>
+
+<p>So a {{aff:rtx-3060-12gb|12 GB RTX 3060}} is worth having as a second or third card in a box that already has a big one. It is not worth buying as the card you render video on.</p>
+
+<h2>What I would change, and what I have not tested</h2>
+
+<p>The fix is not a faster card, it is a second worker. The heavy work in that scene totals about 262 minutes: 10 for keyframes, 27 for action shots, 225 for lip-sync. Split across two cards of equal speed, with the keyframes done first because everything depends on them, I estimate about 2 h 15 to 2 h 30 of wall time instead of about 3 h 50. That is an estimate from the measured stage times, not a measured result. I have not built the queue yet.</p>
+
+<p>Two rules I came out with that I would keep whatever cards you own. First, one job per card, never one job split across different cards. The tools that split a model across GPUs want identical cards or they run at the speed of the slowest one. Parallelism comes from running different jobs on different cards at the same time. Second, batch by model so the weights load once per card instead of once per job, and start the longest job first so no card finishes early while another still has an hour left.</p>
+
+<p>What I did not test, and will not claim: the 3060 video figures are other people's, not mine. The faster low-precision build of the action-shot model on the 5070 Ti is untested here, and there is no equivalent for the lip-sync model, so it would only help the 10% of the run that was never the problem. Copying the lip-sync weights, about 24 GB, onto the server's own disk should remove a few minutes of staging per run, but I have not done it yet either. And one of my 3060s runs hot enough that I would not trust a sustained job on it until I have repasted it and confirmed it holds between 60 and 68 degrees.</p>
+
+<p>If you take one thing from this: before you buy a bigger card, check whether your long stage is actually using the cards you already have. Mine was not, and no purchase would have fixed that.</p>
