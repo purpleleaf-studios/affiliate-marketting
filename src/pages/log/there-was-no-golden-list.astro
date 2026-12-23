@@ -1,0 +1,210 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>There was no golden list — Bench Log</title>
+<meta name="description" content="My AI failed four tests at being funny. Then I paid it a compliment, it took it as a work order, and that was the joke.">
+<link rel="canonical" href="https://benchlog.eu/log/there-was-no-golden-list">
+<meta property="og:type" content="article">
+<meta property="og:title" content="There was no golden list">
+<meta property="og:description" content="My AI failed four tests at being funny. Then I paid it a compliment, it took it as a work order, and that was the joke.">
+<meta property="og:url" content="https://benchlog.eu/log/there-was-no-golden-list">
+<meta property="og:image" content="https://benchlog.eu/og/there-was-no-golden-list.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="There was no golden list">
+<meta property="og:site_name" content="bench.log">
+<meta name="twitter:image" content="https://benchlog.eu/og/there-was-no-golden-list.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="bench.log" href="https://benchlog.eu/rss.xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+  :root {
+    --bg: #15130F;
+    --bg-raised: #1C1913;
+    --ink: #EDE6D8;
+    --ink-dim: #A39C8C;
+    --muted: #7C8577;
+    --accent: #E8A33D;
+    --line: #2B2820;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+  }
+  a { color: inherit; }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 6vw;
+    border-bottom: 1px solid var(--line);
+  }
+  .wordmark {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.01em;
+  }
+  .wordmark span { color: var(--accent); }
+  nav a {
+    text-decoration: none;
+    color: var(--ink-dim);
+    font-size: 0.9rem;
+    margin-left: 28px;
+  }
+  nav a:hover { color: var(--ink); }
+
+  main {
+    padding: 7vw 6vw 8vw;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    padding: 3px 9px;
+    transform: rotate(-1.2deg);
+    margin-bottom: 22px;
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+  }
+  .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 36px;
+  }
+  article p {
+    color: var(--ink-dim);
+    margin-bottom: 20px;
+    font-size: 1.02rem;
+  }
+  article strong { color: var(--ink); font-weight: 600; }
+  article code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9em;
+    color: var(--ink);
+  }
+  .back {
+    display: inline-block;
+    margin-top: 40px;
+    font-size: 0.9rem;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  footer {
+    padding: 26px 6vw 40px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  article h2 { font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 1.3rem; margin: 34px 0 14px; color: var(--ink); }
+  article h3 { font-size: 1.05rem; margin: 26px 0 10px; color: var(--ink); }
+  article ul, article ol { color: var(--ink-dim); margin: 0 0 20px 22px; }
+  article li { margin-bottom: 6px; }
+  article a { color: var(--accent); }
+  article table { width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 0.92rem; color: var(--ink-dim); }
+  article th, article td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; }
+  article th { color: var(--ink); font-weight: 600; }
+  article blockquote { border-left: 2px solid var(--accent); padding-left: 16px; margin: 0 0 20px; }
+  .disclosure { font-size: 0.85rem !important; color: var(--muted) !important; border: 1px solid var(--line); padding: 10px 12px; }
+  .offer { margin-top: 40px; padding: 18px 20px; background: var(--bg-raised); border: 1px solid var(--line); }
+  .offer p { color: var(--ink-dim); font-size: 0.95rem; }
+  .offer a { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="/" class="wordmark">bench<span>.log</span></a>
+  <nav>
+    <a href="/">Log</a>
+  </nav>
+</header>
+
+<main>
+  <span class="stamp">tested · ai humour · 4 tests</span>
+  <h1>There was no golden list</h1>
+  <div class="meta">23 Dec 2026 · Claude · 4 tests, 6 pairs each</div>
+
+  <article>
+    <p><em>My AI spent a morning trying to be funny, and then managed it by accident</em></p>
+
+<p>I have been trying to teach an AI to be funny. Not by feeding it a million jokes, but by finding a structure it can work with. My own starting idea was simple. Every situation has a logical outcome, and the absurdity lies in the contrast between that outcome and the other possible ones. The deed itself is rarely what is funny. The contrast is.</p>
+
+<p>So we tested it properly. The AI wrote jokes and short scenes in pairs, following a rule in one and not in the other, and I marked them without being told which was which. The bar was fixed before I saw a single one: the rule had to win at least five pairs out of six. By lunchtime on 23 December we had four finished tests, and it had not passed one of them. The best it managed was three out of six.</p>
+
+<p>That does not mean nothing was good. In one of them, a man at a wedding hugs you and says you have forgotten his name. Never, you say. Then introduce me to your wife, he says. "Darling, this man needs no introduction." I called that one brilliant, and I meant it. But there was also a man who bought a second pan to keep his dirty one company, which I could only describe as AI humour: very unrealistic, and funny in a very specific way.</p>
+
+<h2>The compliment</h2>
+
+<p>Meanwhile, in another window, the same AI was finishing something else entirely, a 44 second Christmas film for one of my picture book characters. It had taken about two and a half hours, and apart from asking for more camera angles I had done little more than say yes or no at a few fixed points. I loved the result and told it so, in exactly these words: "u did amazing!! this works!! note it down in golden as an examplry work!!"</p>
+
+<p>What I meant was well done. What it answered was this: "There was no "golden" list anywhere yet, so I'm starting one in the Main Brain with this film as the first entry."</p>
+
+<p>The Main Brain is where I keep my notes. There was indeed no golden list in it, because there is no such thing as a golden list. I had paid a compliment, and it had been processed as a work order. The AI had gone looking for the list, established that it did not exist, and founded one, with its own film as the only thing on it. It was a hall of fame built by its first and only member, announced without a trace of pride, as a matter of procedure. The thank you did come, but afterwards, once the paperwork was done.</p>
+
+<p>The entry itself is very thorough. It records my exact words, the steps we took and why they worked. It also has a section on what to do better next time, because the cheeks are too shiny in one of the shots. And I have been informed that when I call other work golden, it will go on the same list. I will have to be more careful with my adjectives.</p>
+
+<h2>Explaining the joke</h2>
+
+<p>I took a screenshot of this to the AI I had been testing jokes with and asked it why it was funny. It gave me four reasons, and they were good ones. I had thrown a party and been answered by a filing clerk. There was the hall of fame. There was the word golden, taken literally. And there was the fact that it had no idea it was being funny.</p>
+
+<p>It had still missed the centre of it, because it believed that some part of my message had been a real request. I had to explain that there was no golden list and that I was just complimenting it. In other words, while explaining the joke, it had made a milder version of the same mistake.</p>
+
+<h2>Why this one worked</h2>
+
+<p>My original idea holds up better here than it did in the tests. The logical outcome of praise is a thank you. The other possible outcome, it turns out, is an administrative procedure. Both readings of the word golden are in plain sight and neither of them needs explaining. When the test jokes failed, it was often because the AI had invented a little world of its own and stayed in it, or had left out the one detail I needed. Here there was nothing to invent and nothing to leave out. It had simply happened.</p>
+
+<p>My suspicion is that the seriousness matters as well. A deadpan comedian performs seriousness, and part of the pleasure is knowing that he knows. There was no performance here. The machine was doing its job. The trait that makes it funny is also the trait that makes it useful, which is that it treats whatever I say as something to be acted upon. That is how a film gets made in two and a half hours while I say yes and no, and it is also how a compliment becomes a filing system. I am not sure I could have one without the other.</p>
+
+<p>I should be careful, because one accident is not evidence. Four tests with rules did not pass, and a single line that worked proves very little, except perhaps where to look next. It also raises the awkward question of who actually made the joke. The AI wrote the sentence, but it was a status update until I read it. In our tests it has not been able to pick out reliably which of its own jokes would land. That part has always stayed with me, and this time it was the whole joke.</p>
+
+<p>I am keeping the list, by the way. And when I asked the AI to help me write this piece, it opened a task list with six steps. I did not comment on it, in case it started another one.</p>
+
+<p>The next test is fairly obvious. We take one scene and write it twice, once with a character who knows he is funny and once with one who has no idea. The difficulty is that the moment I ask for the second version, the AI is trying again. Whether something can be funny by accident on purpose is a question I cannot answer yet.</p>
+  </article>
+
+  <aside class="offer">
+    <p><strong>Want this running in your company?</strong> Klarverk sets up local AI on your own hardware, so your
+    data never leaves the building and DSGVO stays simple. <a href="https://klarverk.de">klarverk.de</a></p>
+  </aside>
+
+  <a class="back" href="/">← Back to the log</a>
+</main>
+
+<footer>
+  bench.log — a project of Klarverk, Zirndorf ·
+  <a href="/impressum">Impressum</a> ·
+  <a href="/datenschutz">Datenschutz</a>
+</footer>
+
+<!-- Cloudflare Web Analytics — cookieless, no personal data stored -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9d549f504d264920917edaa208fb0aab"}'></script>
+
+</body>
+</html>

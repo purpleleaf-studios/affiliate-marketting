@@ -1,0 +1,43 @@
+slug: there-was-no-golden-list
+title: There was no golden list
+description: My AI failed four tests at being funny. Then I paid it a compliment, it took it as a work order, and that was the joke.
+summary: I have been trying to teach an AI to be funny, and by lunchtime it had not passed one of four tests. Then I paid it a compliment and it processed it as a work order. Some notes on why the accident worked better than the jokes.
+stamp: tested · ai humour · 4 tests
+meta: 23 Dec 2026 · Claude · 4 tests, 6 pairs each
+sources: E:\CLAUDE\Shared\Humour System\README.md | E:\CLAUDE\Shared\Humour System\AI_HUMOUR_LOG.md | E:\CLAUDE\BRAIN MAIN\Resources\Generative Media\GOLDEN-EXAMPLES.md
+---
+<p><em>My AI spent a morning trying to be funny, and then managed it by accident</em></p>
+
+<p>I have been trying to teach an AI to be funny. Not by feeding it a million jokes, but by finding a structure it can work with. My own starting idea was simple. Every situation has a logical outcome, and the absurdity lies in the contrast between that outcome and the other possible ones. The deed itself is rarely what is funny. The contrast is.</p>
+
+<p>So we tested it properly. The AI wrote jokes and short scenes in pairs, following a rule in one and not in the other, and I marked them without being told which was which. The bar was fixed before I saw a single one: the rule had to win at least five pairs out of six. By lunchtime on 23 December we had four finished tests, and it had not passed one of them. The best it managed was three out of six.</p>
+
+<p>That does not mean nothing was good. In one of them, a man at a wedding hugs you and says you have forgotten his name. Never, you say. Then introduce me to your wife, he says. "Darling, this man needs no introduction." I called that one brilliant, and I meant it. But there was also a man who bought a second pan to keep his dirty one company, which I could only describe as AI humour: very unrealistic, and funny in a very specific way.</p>
+
+<h2>The compliment</h2>
+
+<p>Meanwhile, in another window, the same AI was finishing something else entirely, a 44 second Christmas film for one of my picture book characters. It had taken about two and a half hours, and apart from asking for more camera angles I had done little more than say yes or no at a few fixed points. I loved the result and told it so, in exactly these words: "u did amazing!! this works!! note it down in golden as an examplry work!!"</p>
+
+<p>What I meant was well done. What it answered was this: "There was no "golden" list anywhere yet, so I'm starting one in the Main Brain with this film as the first entry."</p>
+
+<p>The Main Brain is where I keep my notes. There was indeed no golden list in it, because there is no such thing as a golden list. I had paid a compliment, and it had been processed as a work order. The AI had gone looking for the list, established that it did not exist, and founded one, with its own film as the only thing on it. It was a hall of fame built by its first and only member, announced without a trace of pride, as a matter of procedure. The thank you did come, but afterwards, once the paperwork was done.</p>
+
+<p>The entry itself is very thorough. It records my exact words, the steps we took and why they worked. It also has a section on what to do better next time, because the cheeks are too shiny in one of the shots. And I have been informed that when I call other work golden, it will go on the same list. I will have to be more careful with my adjectives.</p>
+
+<h2>Explaining the joke</h2>
+
+<p>I took a screenshot of this to the AI I had been testing jokes with and asked it why it was funny. It gave me four reasons, and they were good ones. I had thrown a party and been answered by a filing clerk. There was the hall of fame. There was the word golden, taken literally. And there was the fact that it had no idea it was being funny.</p>
+
+<p>It had still missed the centre of it, because it believed that some part of my message had been a real request. I had to explain that there was no golden list and that I was just complimenting it. In other words, while explaining the joke, it had made a milder version of the same mistake.</p>
+
+<h2>Why this one worked</h2>
+
+<p>My original idea holds up better here than it did in the tests. The logical outcome of praise is a thank you. The other possible outcome, it turns out, is an administrative procedure. Both readings of the word golden are in plain sight and neither of them needs explaining. When the test jokes failed, it was often because the AI had invented a little world of its own and stayed in it, or had left out the one detail I needed. Here there was nothing to invent and nothing to leave out. It had simply happened.</p>
+
+<p>My suspicion is that the seriousness matters as well. A deadpan comedian performs seriousness, and part of the pleasure is knowing that he knows. There was no performance here. The machine was doing its job. The trait that makes it funny is also the trait that makes it useful, which is that it treats whatever I say as something to be acted upon. That is how a film gets made in two and a half hours while I say yes and no, and it is also how a compliment becomes a filing system. I am not sure I could have one without the other.</p>
+
+<p>I should be careful, because one accident is not evidence. Four tests with rules did not pass, and a single line that worked proves very little, except perhaps where to look next. It also raises the awkward question of who actually made the joke. The AI wrote the sentence, but it was a status update until I read it. In our tests it has not been able to pick out reliably which of its own jokes would land. That part has always stayed with me, and this time it was the whole joke.</p>
+
+<p>I am keeping the list, by the way. And when I asked the AI to help me write this piece, it opened a task list with six steps. I did not comment on it, in case it started another one.</p>
+
+<p>The next test is fairly obvious. We take one scene and write it twice, once with a character who knows he is funny and once with one who has no idea. The difficulty is that the moment I ask for the second version, the AI is trying again. Whether something can be funny by accident on purpose is a question I cannot answer yet.</p>

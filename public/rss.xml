@@ -9,8 +9,16 @@
   <link>https://benchlog.eu/</link>
   <description>A running log of local AI work on ordinary hardware: RTX 5070 Ti benchmarks, ComfyUI and Flux LoRA workflows, on-prem RAG deployments. Real configs and measured numbers, written as the work happens.</description>
   <language>en</language>
-  <lastBuildDate>Tue, 22 Dec 2026 10:01:56 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 11:47:34 +0000</lastBuildDate>
   <atom:link href="https://benchlog.eu/rss.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>There was no golden list</title>
+    <link>https://benchlog.eu/log/there-was-no-golden-list</link>
+    <guid isPermaLink="true">https://benchlog.eu/log/there-was-no-golden-list</guid>
+    <description>My AI failed four tests at being funny. Then I paid it a compliment, it took it as a work order, and that was the joke.</description>
+    <pubDate>Wed, 23 Dec 2026 10:00:00 +0100</pubDate>
+    <enclosure url="https://benchlog.eu/og/there-was-no-golden-list.png" type="image/png" length="0"/>
+  </item>
   <item>
     <title>RTX 3090 vs RTX 5070 Ti vs RTX 3060 for AI video: measured times from a real render</title>
     <link>https://benchlog.eu/log/rtx-3090-vs-5070-ti-vs-3060-comfyui-video</link>
